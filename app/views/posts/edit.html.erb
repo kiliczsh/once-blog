@@ -1,0 +1,9 @@
+<% content_for(:title) { "Edit: #{@post.title} — Once Blog" } %>
+
+<div class="page-heading">
+  <div class="container container-narrow">
+    <h1>Edit Post</h1>
+  </div>
+</div>
+
+<%= render "form", post: @post %>

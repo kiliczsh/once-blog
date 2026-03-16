@@ -1,0 +1,35 @@
+<% content_for(:title) { "#{@post.title} — Once Blog" } %>
+
+<article class="post-show">
+  <header class="post-header">
+    <div class="container container-narrow">
+      <div class="post-meta">
+        <% if @post.published? %>
+          <time datetime="<%= @post.published_at.iso8601 %>"><%= @post.published_at.strftime("%B %-d, %Y") %></time>
+          <span class="separator">&middot;</span>
+        <% else %>
+          <span class="draft-badge">Draft</span>
+          <span class="separator">&middot;</span>
+        <% end %>
+        <span><%= @post.reading_time %></span>
+      </div>
+      <h1 class="post-title"><%= @post.title %></h1>
+    </div>
+  </header>
+
+  <div class="container container-narrow">
+    <div class="post-body">
+      <%= simple_format(@post.body) %>
+    </div>
+
+    <footer class="post-footer">
+      <div class="post-actions">
+        <%= link_to "Edit", edit_post_path(@post), class: "btn btn-secondary" %>
+        <%= link_to "Delete", @post, data: { turbo_method: :delete, turbo_confirm: "Are you sure you want to delete this post?" }, class: "btn btn-danger" %>
+      </div>
+      <div class="post-back">
+        <%= link_to "&larr; Back to all posts".html_safe, posts_path, class: "back-link" %>
+      </div>
+    </footer>
+  </div>
+</article>

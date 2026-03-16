@@ -1,0 +1,33 @@
+<div class="hero">
+  <div class="container">
+    <h1>Once Blog</h1>
+    <p class="hero-subtitle">Software, business, and the things in between.</p>
+  </div>
+</div>
+
+<div class="container">
+  <% if @posts.any? %>
+    <div class="posts-list">
+      <% @posts.each do |post| %>
+        <article class="post-card">
+          <div class="post-card-meta">
+            <time datetime="<%= post.published_at.iso8601 %>"><%= post.published_at.strftime("%B %-d, %Y") %></time>
+            <span class="separator">&middot;</span>
+            <span><%= post.reading_time %></span>
+          </div>
+          <h2 class="post-card-title">
+            <%= link_to post.title, post %>
+          </h2>
+          <p class="post-card-excerpt"><%= truncate(post.body, length: 280) %></p>
+          <%= link_to "Read more &rarr;".html_safe, post, class: "post-card-link" %>
+        </article>
+      <% end %>
+    </div>
+  <% else %>
+    <div class="empty-state">
+      <h2>No posts yet</h2>
+      <p>Get started by writing your first post.</p>
+      <%= link_to "Write your first post", new_post_path, class: "btn btn-primary" %>
+    </div>
+  <% end %>
+</div>
