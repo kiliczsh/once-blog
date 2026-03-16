@@ -1,24 +1,14 @@
-# README
+# Once Blog
 
-This README would normally document whatever steps are necessary to get the
-application up and running.
+A blog you own forever.
 
-Things you may want to cover:
+![Once Blog](onceblog.png)
 
-* Ruby version
+## Running with Docker
 
-* System dependencies
+```bash
+echo "SECRET_KEY_BASE=$(openssl rand -hex 64)" > .env
+docker compose up
+```
 
-* Configuration
-
-* Database creation
-
-* Database initialization
-
-* How to run the test suite
-
-* Services (job queues, cache servers, search engines, etc.)
-
-* Deployment instructions
-
-* ...
+Open http://localhost:3000.
